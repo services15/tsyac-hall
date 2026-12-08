@@ -267,10 +267,13 @@ textarea.inp{resize:vertical;min-height:76px;line-height:1.6}
       </div>
       <div class="card">
         <div class="card-h"><span class="t">申請資料</span><span class="hint">STEP 2</span></div>
-        <div class="field"><label>申請單位<span class="req">*</span><small>學校／公司／團體名稱，個人請填姓名</small></label><input class="inp" id="fOrg" maxlength="80"></div>
+        <div class="field"><label>申請單位／姓名<span class="req">*</span><small>公司、學校、團體名稱；個人請填姓名</small></label><input class="inp" id="fOrg" maxlength="80"></div>
+        <div class="field"><label>統一編號<small>需要開公司發票時填寫</small></label><input class="inp" id="fTaxId" inputmode="numeric" maxlength="8" placeholder="8 位數字"></div>
+        <div class="field"><label>發票抬頭<small>預設帶入申請單位，可修改</small></label><input class="inp" id="fInvTitle" maxlength="80"></div>
         <div class="field"><label>聯絡人<span class="req">*</span></label><input class="inp" id="fName" maxlength="40"></div>
         <div class="field"><label>聯絡電話<span class="req">*</span></label><input class="inp" id="fPhone" type="tel" inputmode="tel" maxlength="20" placeholder="0912-345-678"></div>
-        <div class="field"><label>Email<span class="req">*</span><small>會收到申請確認信</small></label><input class="inp" id="fEmail" type="email" inputmode="email" maxlength="100"></div>
+        <div class="field"><label>Email<span class="req">*</span><small>用於接收申請確認信</small></label><input class="inp" id="fEmail" type="email" inputmode="email" maxlength="100"></div>
+        <div class="field"><label>發票寄送 Email<small>預設同聯絡 Email，可修改</small></label><input class="inp" id="fInvEmail" type="email" inputmode="email" maxlength="100"></div>
       </div>
       <div class="card">
         <div class="card-h"><span class="t">活動內容</span><span class="hint">STEP 3</span></div>
@@ -330,7 +333,7 @@ textarea.inp{resize:vertical;min-height:76px;line-height:1.6}
     <div class="modal-head"><div class="dt">您好，預約方式如下</div></div>
     <div class="modal-body">
       <div class="intro-step"><div class="num">1</div><div class="txt">在「可預約時段」選<b>日期、時段</b></div></div>
-      <div class="intro-step"><div class="num">2</div><div class="txt">填寫<b>申請單位與活動內容</b>後送出</div></div>
+      <div class="intro-step"><div class="num">2</div><div class="txt">填寫<b>申請資料與活動內容</b>後送出</div></div>
       <div class="intro-step"><div class="num">3</div><div class="txt">把預約單<b>傳到 LINE 官方帳號</b>，專人會與您確認細節</div></div>
       <div class="intro-step"><div class="num">4</div><div class="txt">完成轉帳<b>訂金 <span id="introDeposit">30</span>%</b>，才算真正預約成功</div></div>
       <div class="warn">送出申請只是「預約詢問」，還不是「預約成功」呦</div>
@@ -717,6 +720,15 @@ const itemText = it => prettyDate(it.date) + ' ' + it.slots.map(id => slotById(i
   (it.cross ? '（跨時段：活動 ' + it.cross.start + '–' + it.cross.end + '，待確認）' : '');
 
 document.querySelectorAll('#formWrap .inp').forEach(el => el.addEventListener('input', () => el.classList.remove('err')));
+// 發票抬頭／發票 Email 自動帶入：客人沒自己改過就跟著同步；改過之後清空會再恢復同步
+function mirror(srcId, dstId) {
+  const src = $(srcId), dst = $(dstId);
+  src.addEventListener('input', () => { if (!dst.dataset.own) dst.value = src.value; });
+  dst.addEventListener('input', () => { dst.dataset.own = dst.value.trim() ? '1' : ''; if (!dst.dataset.own) dst.value = ''; });
+  dst.addEventListener('blur', () => { if (!dst.value.trim()) { dst.dataset.own = ''; dst.value = src.value; } });
+}
+mirror('fOrg', 'fInvTitle'); mirror('fEmail', 'fInvEmail');
+$('fTaxId').addEventListener('input', () => { $('fTaxId').value = $('fTaxId').value.replace(/\D/g, '').slice(0, 8); });
 $('submitBtn').onclick = () => {
   if (!state.items.length) return toast('請先選擇預約日期', true);
   const req = [['fOrg', '申請單位'], ['fName', '聯絡人'], ['fPhone', '聯絡電話'], ['fEmail', 'Email'], ['fEvent', '活動名稱']];
@@ -726,6 +738,11 @@ $('submitBtn').onclick = () => {
   if (!/^[0-9+\-()#\s]{8,20}$/.test($('fPhone').value.trim())) { $('fPhone').classList.add('err'); return toast('電話格式看起來不太對', true); }
   const email = $('fEmail').value.trim();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $('fEmail').classList.add('err'); return toast('Email 格式看起來不太對', true); }
+  const taxId = $('fTaxId').value.trim();
+  if (taxId && !/^\d{8}$/.test(taxId)) { $('fTaxId').classList.add('err'); $('fTaxId').focus(); return toast('統一編號需為 8 位數字', true); }
+  const invTitle = $('fInvTitle').value.trim() || $('fOrg').value.trim();
+  const invEmail = $('fInvEmail').value.trim() || email;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(invEmail)) { $('fInvEmail').classList.add('err'); $('fInvEmail').focus(); return toast('發票寄送 Email 格式看起來不太對', true); }
 
   const form = {
     items: state.items.map(it => {
@@ -733,6 +750,7 @@ $('submitBtn').onclick = () => {
       return { date: it.date, slots: it.slots.slice(), cross: (info && info.available) ? { start: it.crossStart, end: it.crossEnd } : null };
     }),
     org: $('fOrg').value, name: $('fName').value, phone: $('fPhone').value, email: email,
+    taxId: taxId, invoiceTitle: invTitle, invoiceEmail: invEmail,
     eventName: $('fEvent').value, eventType: state.type, guests: $('fGuests').value,
     accessible: state.accessible, note: $('fNote').value,
   };
@@ -744,8 +762,9 @@ $('submitBtn').onclick = () => {
     if (res.items.length === 1) lines.push('日期時段：' + itemText(res.items[0]));
     else { lines.push('預約日期（共 ' + res.items.length + ' 天）：'); res.items.forEach((it, i) => lines.push((i + 1) + '. ' + itemText(it))); }
     lines.push(
-      '單位：' + form.org.trim(),
+      '申請單位／姓名：' + form.org.trim(),
       '聯絡人：' + form.name.trim() + ' ' + form.phone.trim(),
+      '發票：' + (taxId ? '統編 ' + taxId + '／' : '') + invTitle,
       '活動：' + form.eventName.trim() + (state.type ? '（' + state.type + '）' : '') + '，約 ' + form.guests + ' 人',
       '預估金額：NT' + fmt(p.total) + (p.crossExtra ? '（若需加收跨時段，最多 +' + fmt(p.crossExtra) + '）' : '')
     );
@@ -770,7 +789,7 @@ $('submitBtn').onclick = () => {
   }).finally(() => { btn.disabled = false; btn.textContent = '確認預約'; });
 };
 $('doneClose').addEventListener('click', () => {
-  ['fOrg', 'fName', 'fPhone', 'fEmail', 'fEvent', 'fNote'].forEach(id => $(id).value = '');
+  ['fOrg', 'fTaxId', 'fInvTitle', 'fName', 'fPhone', 'fEmail', 'fInvEmail', 'fEvent', 'fNote'].forEach(id => { $(id).value = ''; $(id).dataset.own = ''; });
   state.items = []; state.type = ''; state.accessible = false;
   $('fAccessible').classList.remove('on'); renderTypes();
   showCalendar();
