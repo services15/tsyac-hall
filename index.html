@@ -42,8 +42,8 @@ a{color:inherit} button,input,select,textarea{font-family:inherit}
 /* ---------- tabs ---------- */
 header.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-top:16px}
 .top-inner{max-width:480px;margin:0 auto;padding:8px 18px}
-.tabs{display:flex;gap:10px}
-.tab{padding:11px 18px;font-size:15px;font-weight:700;color:var(--ink-soft);cursor:pointer;letter-spacing:.02em;background:none;border:1.5px solid transparent;border-radius:20px}
+.tabs{display:flex;gap:4px}
+.tab{flex:1;white-space:nowrap;padding:10px 0;font-size:14px;font-weight:700;color:var(--ink-soft);cursor:pointer;letter-spacing:.02em;background:none;border:1.5px solid transparent;border-radius:20px}
 .tab.active{color:#fff;background:var(--brand-deep);border-color:var(--brand-deep);box-shadow:0 6px 14px -8px var(--shadow)}
 main{max-width:480px;margin:0 auto;padding:20px 18px 0}
 .view{display:none}.view.active{display:block}
@@ -121,6 +121,7 @@ main{max-width:480px;margin:0 auto;padding:20px 18px 0}
 .inp{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:14px;background:#fff;color:var(--ink);outline:none;transition:border-color .15s}
 .inp:focus{border-color:var(--brand)}
 .inp.err{border-color:var(--hot)}
+.inp[type=date]{min-width:0;min-height:44px;-webkit-appearance:none;appearance:none}
 textarea.inp{resize:vertical;min-height:76px;line-height:1.6}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
 .chip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 13px;font-size:12.5px;font-weight:600;color:var(--ink-soft);cursor:pointer}
@@ -176,12 +177,52 @@ textarea.inp{resize:vertical;min-height:76px;line-height:1.6}
 .consent input{width:17px;height:17px;margin-top:3px;accent-color:var(--brand-deep);flex-shrink:0}
 .consent a{color:var(--brand-deep);text-decoration:underline;cursor:pointer}
 .consent.err{color:var(--hot)}
-.specs{margin-top:14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;text-align:left;font-size:12.5px}
-.specs summary{padding:11px 14px;font-weight:600;color:var(--brand-deep);cursor:pointer}
-.specs dl{padding:0 14px 12px;margin:0}
-.specs dl div{display:flex;gap:12px;padding:7px 0;border-top:1px solid var(--line)}
-.specs dt{width:56px;flex-shrink:0;color:var(--ink-soft)}
-.specs dd{margin:0;color:var(--ink)}
+.sec{padding:26px 0;border-bottom:1px solid var(--line)}
+.sec:first-child{padding-top:6px}.sec:last-of-type{border-bottom:none}
+.sec h3{font-family:"Noto Serif TC",serif;font-weight:700;font-size:18px;letter-spacing:.04em;color:var(--brand-deep);margin-bottom:14px}
+.sec p{font-size:14px;line-height:1.9;color:var(--ink)}
+.sec .sub{font-size:12px;color:var(--ink-soft);line-height:1.7;margin-top:12px}
+.sec a.more{display:inline-block;margin-top:12px;font-size:13px;color:var(--brand-deep)}
+.info-row{display:flex;gap:13px;padding:9px 0;font-size:14px;line-height:1.7}
+.info-row svg{width:21px;height:21px;flex-shrink:0;color:var(--brand);margin-top:2px}
+.info-row b{display:block;font-weight:600}
+.info-row span{color:var(--ink-soft);font-size:13px}
+.kv{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px dashed var(--line);font-size:14px}
+.kv:first-child{border-top:none;padding-top:0}
+.kv .k{color:var(--ink)}.kv .k small{display:block;color:var(--ink-soft);font-size:11.5px;margin-top:2px}
+.kv .n{font-weight:600;color:var(--brand-deep);white-space:nowrap}
+.plan{display:block;border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}
+.plan img{width:100%;display:block}
+.nope{display:flex;gap:10px;font-size:14px;line-height:1.8}
+.nope::before{content:"✕";color:var(--hot);font-weight:700}
+.photo-slot{position:relative}
+.photo-track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.photo-track::-webkit-scrollbar{display:none}
+.photo-track img{flex:0 0 100%;scroll-snap-align:start}
+.photo-count{position:absolute;right:10px;bottom:10px;background:rgba(255,255,255,.93);border-radius:8px;padding:4px 10px;font-size:12px;font-weight:600;color:var(--ink)}
+.photo-cap{position:absolute;left:10px;bottom:10px;background:rgba(20,35,27,.62);color:#fff;border-radius:8px;padding:4px 10px;font-size:12px}
+.photo-cap:empty{display:none}
+.book-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 22px -16px var(--shadow)}
+.book-bar>div{max-width:480px;margin:0 auto;padding:11px 18px calc(11px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:14px}
+.book-bar b{font-size:17px;color:var(--brand-deep)}.book-bar small{display:block;font-size:11.5px;color:var(--ink-soft);margin-top:1px}
+.book-bar .btn{flex:0 0 132px;padding:13px 10px}
+body.has-bar{padding-bottom:104px}
+.acc{border-bottom:1px solid var(--line)}
+.acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:18px 0;font-weight:600;font-size:15.5px;color:var(--brand-deep)}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"";width:8px;height:8px;border-right:1.8px solid var(--ink-soft);border-bottom:1.8px solid var(--ink-soft);transform:rotate(45deg);margin:-4px 5px 0 0;flex-shrink:0;transition:.15s}
+.acc[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.acc p{padding:0 0 18px;font-size:13.5px;line-height:1.9}
+.acc summary{gap:14px}
+.inc-g{font-size:13px;font-weight:600;color:var(--brand);letter-spacing:.06em;margin:18px 0 4px}
+.inc-g:first-child{margin-top:0}
+.acc ul{padding:0 0 18px 18px;font-size:13.5px;line-height:1.9}
+.acc li{margin-bottom:7px}.acc li b{color:var(--brand-deep)}
+.card.acc{border:1px solid var(--line);padding:4px 20px}.card.acc>div{padding-bottom:16px}
+.addon{border-bottom:1px dashed var(--line);padding:10px 2px}
+.addon:last-child{border-bottom:none;padding-bottom:0}
+.addon .people-info .t{font-size:14px}
+.stepper input{width:44px;border:none;background:none;text-align:center;font-weight:700;font-size:18px;font-family:"Noto Serif TC",serif;color:var(--ink);outline:none;padding:4px 0;border-bottom:1.5px solid var(--line);border-radius:0}
 .privacy{font-size:12px;line-height:1.8;color:var(--ink-soft);background:var(--gray-tint);border-radius:10px;padding:11px 13px;margin:-4px 0 12px}
 .privacy b{color:var(--ink);font-weight:600}
 .hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
@@ -219,46 +260,47 @@ textarea.inp{resize:vertical;min-height:76px;line-height:1.6}
 @keyframes sp{to{transform:rotate(360deg)}}
 </style>
 </head>
-<body>
+<body class="has-bar">
 
 <div class="banner">
-  <div class="photo-slot"><img id="photo" alt="演藝廳場地照片"></div>
+  <div class="photo-slot"><div class="photo-track" id="photoTrack"></div><span class="photo-cap" id="photoCap"></span><span class="photo-count" id="photoCount"></span></div>
   <div class="brand-block">
     <div class="brand-org" id="orgName"></div>
     <div class="brand-name" id="venueName"></div>
     <div class="brand-tag" id="tagline"></div>
   </div>
-  <div class="facts">
-    <div class="fact"><b id="factSeats">—</b><span>座位</span></div>
-    <div class="fact"><b id="factFloor">—</b><span>樓層</span></div>
-    <div class="fact"><b>3 hr</b><span>每時段</span></div>
-  </div>
-  <div class="brand-desc" id="desc"></div>
-  <details class="specs" id="specsBox" style="display:none"><summary>場地規格與設備</summary><dl id="specsList"></dl></details>
   <div class="brand-info">
     <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span id="address"></span></div>
     <a class="row" id="phoneLink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.32 1.85.55 2.81.68A2 2 0 0 1 22 16.92Z"/></svg><span id="phone"></span></a>
     <a class="row" id="lineLink" target="_blank" rel="noopener" style="text-decoration:underline;color:var(--brand-deep)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.48 3 2 6.74 2 11.25c0 2.56 1.47 4.84 3.77 6.34-.14.51-.6 1.94-.7 2.27-.12.42.16.42.33.31.13-.09 2.08-1.41 2.93-1.99.84.13 1.72.2 2.67.2C17.52 18.38 22 14.65 22 10.13 22 6.61 17.52 3 12 3z"/></svg><span id="lineText"></span></a>
-    <a class="row" id="infoLink" target="_blank" rel="noopener" style="text-decoration:underline;color:var(--brand-deep)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>查看完整場地介紹</span></a>
   </div>
-  <div class="brand-rule"></div>
 </div>
 
 <header class="top">
   <div class="top-inner">
     <div class="tabs">
-      <button class="tab active" data-tab="slots">可預約時段</button>
-      <button class="tab" data-tab="calc">試算金額</button>
+      <button class="tab active" data-tab="intro">場地介紹</button>
+      <button class="tab" data-tab="slots">可預約時段</button>
       <button class="tab" data-tab="rules">租借規則</button>
+      <button class="tab" data-tab="faq">常見問題</button>
     </div>
   </div>
 </header>
 
 <main>
-  <!-- ===== TAB 1：可預約時段 ===== -->
-  <div class="view active" id="view-slots">
+  <!-- ===== TAB 1：場地介紹 ===== -->
+  <div class="view active" id="view-intro">
+    <section class="sec"><h3>空間介紹</h3><p id="desc"></p><div id="introFacts" style="margin-top:12px"></div></section>
+    <section class="sec" id="secSpecs"><h3>場地尺寸</h3><div id="specsList"></div></section>
+    <section class="sec" id="secPlan"><h3>平面圖</h3><a class="plan" id="planLink" target="_blank" rel="noopener"><img id="planImg" alt="演藝廳平面圖"></a><div class="sub">點圖可放大</div></section>
+    <section class="sec" id="secInc"><h3>提供的設備與服務</h3><div id="incList"></div></section>
+    <section class="sec" id="secNot"><h3>不提供</h3><div id="notList"></div></section>
+  </div>
+
+  <!-- ===== TAB 2：可預約時段 ===== -->
+  <div class="view" id="view-slots">
     <div id="calWrap">
-      <div class="lead">點選日期挑選時段，要預約多天可以再新增日期，填寫活動資料後按「確認預約」，將會有專人與您聯繫確認</div>
+      <div class="lead">點選日期挑選時段，下一步可以加購，金額會自動計算</div>
       <div class="pick-bar" id="pickBar" style="display:none"><span id="pickBarTxt"></span><button id="pickBarBack">回到預約單 ›</button></div>
       <div class="cal-nav">
         <button id="calPrev" aria-label="上個月">‹</button>
@@ -285,7 +327,7 @@ textarea.inp{resize:vertical;min-height:76px;line-height:1.6}
         <div class="card-h"><span class="t">預約日期與時段</span><span class="hint">STEP 1</span></div>
         <div id="itemList"></div>
         <button class="btn btn-ghost add-date" id="addDate">＋ 新增預約日期</button>
-        <div class="note">按下「確認預約」後才會暫時保留所選時段；在那之前，其他人仍可預約這些時段</div>
+        <div class="note" id="formInc"></div>
       </div>
       <div class="card">
         <div class="card-h"><span class="t">申請資料</span><span class="hint">STEP 2</span></div>
@@ -301,11 +343,21 @@ textarea.inp{resize:vertical;min-height:76px;line-height:1.6}
       <div class="card">
         <div class="card-h"><span class="t">活動內容</span><span class="hint">STEP 3</span></div>
         <div class="field"><label>活動名稱<span class="req">*</span></label><input class="inp" id="fEvent" maxlength="80"></div>
-        <div class="field"><label>活動類型</label><div class="chips" id="fType"></div></div>
+        <div class="field" id="typeField"><label>活動類型</label><div class="chips" id="fType"></div></div>
         <div class="field"><label>預估人數<span class="req">*</span><small id="seatHint"></small></label><input class="inp" id="fGuests" inputmode="numeric" maxlength="4" placeholder="請輸入數字"></div>
-        <div class="field" id="equipField" style="display:none"><label>設備需求<small>可複選，不需要可以不選</small></label><div class="chips" id="fEquip"></div></div>
         <div class="field"><div class="toggle" id="fAccessible"><div class="txt">需要無障礙座席<small>我們會預先保留並安排動線</small></div><span class="sw"></span></div></div>
-        <div class="field"><label>備註<small>進場佈置、彩排、設備需求等</small></label><textarea class="inp" id="fNote" maxlength="500"></textarea></div>
+        <div class="field"><label>備註<small>進場佈置、彩排、桌椅擺放方式等</small></label><textarea class="inp" id="fNote" maxlength="500"></textarea></div>
+      </div>
+      <div class="card" id="visitCard" style="display:none">
+        <div class="card-h"><span class="t">場勘</span><span class="hint">STEP 4</span></div>
+        <div id="visitDates"></div>
+        <div id="fVisit"></div>
+        <div class="note">限平日，國定假日不開放。還不確定也請先填預計日期，之後要調整請提前告訴我們</div>
+      </div>
+      <div class="card" id="addonCard" style="display:none">
+        <div class="card-h"><span class="t">加購項目</span><span class="hint">STEP 5 · 選填</span></div>
+        <div id="fAddons"></div>
+        <div class="note">預約多天時，每天都以相同數量計算；每天需求不同請寫在備註</div>
       </div>
       <div class="ticket" id="bookTicket"></div>
       <label class="consent" id="consentRow"><input type="checkbox" id="fConsent"><span>我已閱讀並同意<a id="privacyToggle">個人資料蒐集告知</a>，並了解<a id="rulesLink">租借規則</a></span></label>
@@ -315,51 +367,23 @@ textarea.inp{resize:vertical;min-height:76px;line-height:1.6}
     </div>
   </div>
 
-  <!-- ===== TAB 2：試算金額 ===== -->
-  <div class="view" id="view-calc">
-    <div class="lead">先抓個大概金額，想約時段時再到「可預約時段」正式預約唷</div>
-    <div class="card">
-      <div class="card-h"><span class="t">選擇時段</span><span class="hint">STEP 1 · 可複選</span></div>
-      <div id="calcSlots"></div>
-    </div>
-    <div class="card">
-      <div class="card-h"><span class="t">使用天數</span><span class="hint">STEP 2</span></div>
-      <div class="people-row">
-        <div class="people-info"><div class="t">天數</div><small>連續多天活動（如研討會、展演）</small></div>
-        <div class="stepper"><button id="dayMinus">−</button><div class="val" id="dayVal">1</div><button id="dayPlus">+</button></div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-h"><span class="t">加時</span><span class="hint">STEP 3 · 選填</span></div>
-      <div class="people-row">
-        <div class="people-info"><div class="t">每天加時（小時）</div><small id="exHint"></small></div>
-        <div class="stepper"><button id="exMinus">−</button><div class="val" id="exVal">0</div><button id="exPlus">+</button></div>
-      </div>
-    </div>
-    <div class="ticket" id="calcTicket"></div>
-    <div class="card">
-      <div class="card-h"><span class="t">注意事項</span></div>
-      <div style="font-size:12.5px;line-height:1.9;color:var(--ink-soft)" id="calcNotes"></div>
-    </div>
-    <button class="btn btn-primary" id="goBook">去看可預約時段</button>
-    <div class="foot-note" style="margin-top:12px">此為快速試算，實際金額以專人確認為準</div>
-  </div>
-
   <!-- ===== TAB 3：租借規則 ===== -->
   <div class="view" id="view-rules">
-    <div class="lead">送出申請前請先看過以下規則，有任何問題歡迎 LINE 或來電詢問</div>
-    <div class="card">
-      <div class="card-h"><span class="t">租借規則</span></div>
-      <ol class="rules" id="rulesList"></ol>
-    </div>
-    <button class="btn btn-primary" id="rulesBook">去看可預約時段</button>
+    <div id="rulesList"></div>
+  </div>
+
+  <!-- ===== TAB 4：常見問題 ===== -->
+  <div class="view" id="view-faq">
+    <div id="faqList"></div>
   </div>
 </main>
+
+<div class="book-bar" id="bookBar"><div><div><b id="barPrice"></b><small id="barNote"></small></div><button class="btn btn-primary" id="barBook">查看檔期</button></div></div>
 
 <!-- 選時段 -->
 <div class="modal-backdrop" id="slotModal">
   <div class="modal-card">
-    <div class="modal-head"><div class="dt" id="slotModalDate"></div><div class="sub">可複選，同一天可預約多個時段<br>活動跨時段（如 11:00–14:00）可以直接複選前後兩個時段</div></div>
+    <div class="modal-head"><div class="dt" id="slotModalDate"></div><div class="sub">可複選，同一天可預約多個時段</div></div>
     <div class="modal-body" id="slotModalList"></div>
     <div class="modal-footer"><button class="btn btn-ghost" data-close>取消</button><button class="btn btn-primary" id="slotNext" disabled>加入預約</button></div>
   </div>
@@ -443,11 +467,56 @@ const MOCK = {
         LINE_ID: '@tsyac',
         SLOTS: [{ id: 'AM', label: '上午場', start: '09:00', end: '12:00' }, { id: 'PM', label: '下午場', start: '14:00', end: '17:00' }, { id: 'EVE', label: '晚上場', start: '18:30', end: '21:30' }],
         EARLY_ENTRY_HOURS: 1,
-        RENT_PER_SLOT: 15000, UTILITY_PER_HOUR: 1000, EXTRA_PER_HALF_HOUR: 3000, MAX_EXTRA_HOURS: 3, DEPOSIT_RATE: 0.3, DEPOSIT_DAYS: 7,
+        RENT_PER_SLOT: 15000, UTILITY_PER_DAY: 3000, EXTRA_PER_HALF_HOUR: 3000, MAX_EXTRA_HOURS: 2, DEPOSIT_RATE: 0.3, DEPOSIT_DAYS: 7,
         MIN_DAYS_AHEAD: 14, MAX_DATES_PER_BOOKING: 30, MAX_MONTHS_AHEAD: 12, CLOSED_WEEKDAYS: [],
-        EVENT_TYPES: ['講座', '成果發表會', '研討會', '表演／演出', '典禮', '其他'],
-        SPECS: [{ name: '大門', value: '寬 260 cm × 高 265 cm' }, { name: '舞台', value: '長 920 cm × 寬 1135 cm，高 350 cm' }, { name: '音響', value: '4 台' }, { name: '麥克風', value: '2 支' }],
-        EQUIPMENT: ['音響', '麥克風（最多 2 支）', '投影', '舞台燈光'],
+        EVENT_TYPES: [],
+        SPECS: [
+    { name: '舞台', value: '寬 1135 cm × 深 920 cm' },
+    { name: '舞台淨高', value: '350 cm' },
+    { name: '大門', value: '寬 260 cm × 高 265 cm' },
+  ],
+        INCLUDED: [
+    { title: '舞台與座位', items: [
+      '觀眾席約 370 席（設有輪椅席，由專人從停車場引導入場）',
+      '講台 1 座',
+      '布幕（主大幕、背幕、天幕）',
+      '吊桿 15 支、燈光桿 4 支（電動升降）',
+    ] },
+    { title: '音響與投影', items: [
+      '音響 4 台',
+      '無線麥克風 2 支',
+      '投影設備 1 組（提供 HDMI 線，也可無線投影）',
+    ] },
+    { title: '燈光', items: [
+      '燈光控台 1 台（已設定全亮、司儀燈、染色漸變、跳燈、跑燈等場景）',
+    ] },
+    { title: '休息室', items: [
+      '大休息室 1 間（可容納 8 人，有化妝鏡台、椅子、冷氣及獨立廁所）',
+    ] },
+    { title: '公共設施', items: [
+      '貨梯（載重 2,500 公斤，限隨貨 1 人）',
+      'Wi-Fi',
+      '飲水機',
+    ] },
+    { title: '服務', items: [
+      '場勘 1 次（限平日，1 小時）',
+      '操作說明指南（燈光、音響、吊桿）',
+    ] },
+  ],
+        NOT_PROVIDED: ['技術人員與前台服務人員', '發電機、延長線等硬體設備', '外燴及餐飲服務'],
+        FLOOR_PLAN: 'images/floor-plan.png',
+        GALLERY: [
+    { src: 'images/room-large.jpg', caption: '大休息室（免費，可容納 8 人）' },
+    { src: 'images/room-small.jpg', caption: '小休息室（加購，最多 2 人）' },
+  ],
+        ADDONS: [
+    { id: 'visit', name: '增加場勘', unit: '次', price: 500, per: 'booking', max: 0, note: '限平日，每次 1 小時' },
+    { id: 'mic', name: '麥克風', unit: '支', price: 1000, per: 'day', max: 2, note: '已附 2 支，不夠再加' },
+    { id: 'room', name: '小休息室', unit: '間', price: 1000, per: 'slot', max: 2, note: '每間最多 2 人' },
+    { id: 'rope', name: '紅龍', unit: '支', price: 300, per: 'day', max: 10, note: '' },
+    { id: 'table', name: '會議桌', unit: '張', price: 100, per: 'day', max: 30, note: '館方搬運排列' },
+    { id: 'chair', name: '塑膠椅', unit: '張', price: 50, per: 'day', max: 80, note: '館方搬運排列' },
+  ],
       },
       today: iso(t), minDate: add(14), maxDate: (() => { const d = new Date(t); d.setMonth(d.getMonth() + 12); d.setDate(d.getDate() - 1); return iso(d); })(),
       booked: { [add(19)]: ['AM', 'PM', 'EVE'], [add(22)]: ['PM'], [add(27)]: ['EVE'] },
@@ -457,20 +526,16 @@ const MOCK = {
   },
   submitBooking(f) {
     if (!f.consent) throw new Error('請先勾選「我已閱讀並同意個人資料蒐集告知」');
-    const items = f.items.map(it => {
-      const first = C.SLOTS.findIndex(s => s.id === it.slots[0]);
-      const cross = it.cross && first > 0 ? C.SLOTS[first - 1].id : '';
-      return { date: it.date, slots: cross ? [cross].concat(it.slots) : it.slots, cross, extraHours: it.extraHours };
-    });
+    const items = f.items;
     const n = items.reduce((s, it) => s + it.slots.length, 0), x = items.reduce((s, it) => s + it.extraHours, 0);
-    return { id: 'PH-PREVIEW', items, price: calc(n, 1, x) };
+    return { id: 'PH-PREVIEW', items, price: calc(n, x, f.addons, items.length) };
   },
 };
 
 /* ====================================================== */
 let C, D;                        // config, data
-// items：[{ date, slots: ['PM'], cross: false, extraHours: 0 }]，一個日期一筆；slots 是客人點選的時段，跨時段的前一時段另外算
-const state = { y: 0, m: 0, items: [], type: '', accessible: false, equipment: [], calcSlots: [], days: 1, calcExtra: 0 };
+// items：[{ date, slots: ['PM'], extraHours: 0 }]，一個日期一筆
+const state = { y: 0, m: 0, items: [], type: '', accessible: false, addons: {}, visitDates: [] };
 const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
 const toHHMM = n => String(Math.floor(n / 60)).padStart(2, '0') + ':' + String(n % 60).padStart(2, '0');
 const lineUrl = () => 'https://line.me/R/ti/p/' + encodeURIComponent(C.LINE_ID);
@@ -482,18 +547,23 @@ const ymd = (y, m, d) => y + '-' + String(m + 1).padStart(2, '0') + '-' + String
 const prettyDate = s => { const [y, m, d] = s.split('-').map(Number); return m + ' 月 ' + d + ' 日（' + WD[new Date(y, m - 1, d).getDay()] + '）'; };
 const slotById = id => C.SLOTS.find(s => s.id === id);
 
-// extraHours：全部加時（小時）合計，每半小時 EXTRA_PER_HALF_HOUR
-function calc(slotCount, days, extraHours) {
-  const hours = slotCount * 3 * days;
-  const rent = slotCount * days * C.RENT_PER_SLOT;
-  const utility = hours * C.UTILITY_PER_HOUR;
+const PER = { booking: '', day: '天', slot: '場' };
+const addonPrice = a => fmt(a.price) + '／' + a.unit + (PER[a.per] ? '／' + PER[a.per] : '');
+const utilFee = () => C.UTILITY_PER_DAY || 3 * C.UTILITY_PER_HOUR; // 每個使用日收一次
+// extraHours：全部加時（小時）合計，每半小時 EXTRA_PER_HALF_HOUR；qty：{加購 id: 數量}；days：幾個使用日
+function calc(slotCount, extraHours, qty, days) {
+  const rent = slotCount * C.RENT_PER_SLOT;
+  const utility = days * utilFee();
   const extraFee = Math.round((extraHours || 0) * 2) * C.EXTRA_PER_HALF_HOUR;
-  const total = rent + utility + extraFee;
+  const addons = (C.ADDONS || []).filter(a => qty && qty[a.id]).map(a => {
+    const times = a.per === 'slot' ? slotCount : a.per === 'day' ? days : 1;
+    return { name: a.name, unit: a.unit, qty: qty[a.id], price: a.price, per: a.per, times, fee: a.price * qty[a.id] * times };
+  });
+  const addonFee = addons.reduce((s, a) => s + a.fee, 0);
+  const total = rent + utility + extraFee + addonFee;
   const deposit = C.DEPOSIT_RATE ? Math.round(total * C.DEPOSIT_RATE) : 0;
-  return { hours, rent, utility, extraHours: extraHours || 0, extraFee, total, deposit, balance: deposit ? total - deposit : 0 };
+  return { utilDays: days, rent, utility, extraHours: extraHours || 0, extraFee, addons, addonFee, total, deposit, balance: deposit ? total - deposit : 0 };
 }
-const extraRule = () => '每時段含提前 ' + C.EARLY_ENTRY_HOURS + ' 小時進場；其他佈置、彩排或延後結束，每半小時加收 ' +
-  C.EXTRA_PER_HALF_HOUR.toLocaleString('en-US') + ' 元，未滿半小時以半小時計';
 
 function toast(msg, err) {
   const t = $('toast'); t.textContent = msg; t.className = 'toast show' + (err ? ' err' : '');
@@ -505,6 +575,53 @@ document.querySelectorAll('.modal-backdrop').forEach(m => {
   m.addEventListener('click', e => { if (e.target === m || e.target.hasAttribute('data-close')) closeModal(m.id); });
 });
 
+/* ---------- 場地介紹 ---------- */
+const svg = d => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>';
+const ICON = {
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  floor: '<path d="M3 21h18M5 21V4h10v17M15 9h4v12M9 8h2M9 12h2M9 16h2"/>', cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>', door: '<path d="M6 21V3h12v18M3 21h18M14.5 12h.01"/>',
+  speaker: '<rect x="6" y="3" width="12" height="18" rx="2"/><circle cx="12" cy="14" r="3"/><path d="M12 7h.01"/>', light: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V15h7v-1.1A6 6 0 0 0 12 3Z"/>',
+  screen: '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8"/>', curtain: '<path d="M3 4h18M5 4v16c3-2 4-8 4-16M19 4v16c-3-2-4-8-4-16"/>',
+  seat: '<path d="M7 4h10v9H7zM5 10v8h14v-8M7 18v3M17 18v3"/>', lift: '<rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M12 3v18M7 11l1.5-2L10 11M14 13l1.5 2 1.5-2"/>',
+  wifi: '<path d="M3 9.5a13 13 0 0 1 18 0M6.5 13a8 8 0 0 1 11 0M9.8 16.4a3.2 3.2 0 0 1 4.4 0M12 19.5h.01"/>', water: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"/>',
+  podium: '<path d="M5 5h14l-2 5H7L5 5ZM9 10v11M15 10v11M7 21h10"/>', book: '<path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4V4ZM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6V4Z"/>', check: '<path d="M5 12.5 10 17l9-10"/>',
+};
+const iconFor = t => svg(ICON[([['指南', 'book'], ['場勘', 'cal'], ['麥克風', 'mic'], ['休息室', 'door'], ['音響', 'speaker'], ['燈光', 'light'], ['投影', 'screen'], ['布幕', 'curtain'], ['講台', 'podium'], ['吊桿', 'curtain'], ['觀眾席', 'seat'], ['貨梯', 'lift'], ['Wi-Fi', 'wifi'], ['飲水', 'water']].find(([k]) => t.indexOf(k) !== -1) || [0, 'check'])[1]]);
+function renderIntro() {
+  const show = (id, list) => { $(id).style.display = list && list.length ? '' : 'none'; return list || []; };
+  const row = (icon, title, sub) => '<div class="info-row">' + icon + '<div><b>' + esc(title) + '</b>' + (sub ? '<span>' + sub + '</span>' : '') + '</div></div>';
+  $('introFacts').innerHTML = row(svg(ICON.clock), '開放時段', C.SLOTS.map(s => esc(s.label + ' ' + s.time)).join('<br>') + '<br>每個時段可提前 ' + esc(C.EARLY_ENTRY_HOURS) + ' 小時進場') +
+    row(svg(ICON.floor), '樓層', esc(C.FLOOR));
+  $('specsList').innerHTML = show('secSpecs', C.SPECS).map(x => '<div class="kv"><span class="k">' + esc(x.name) + '</span><span class="n">' + esc(x.value) + '</span></div>').join('');
+  $('secPlan').style.display = C.FLOOR_PLAN ? '' : 'none';
+  if (C.FLOOR_PLAN) { $('planImg').onerror = () => { $('secPlan').style.display = 'none'; }; $('planImg').src = C.FLOOR_PLAN; $('planLink').href = C.FLOOR_PLAN; }
+  const incRow = t => {
+    const m = t.match(/^(.*?)（(.*)）$/); // 括號裡的說明另起一行
+    return row(iconFor(t), m ? m[1] : t, m ? esc(m[2]) : '');
+  };
+  $('incList').innerHTML = show('secInc', C.INCLUDED).map(g => typeof g === 'string' ? incRow(g) :
+    '<div class="inc-g">' + esc(g.title) + '</div>' + g.items.map(incRow).join('')).join('');
+  $('notList').innerHTML = show('secNot', C.NOT_PROVIDED).map(t => '<div class="nope">' + esc(t) + '</div>').join('');
+  $('barPrice').textContent = 'NT' + fmt(C.RENT_PER_SLOT);
+  $('barNote').textContent = '每時段 3 小時，電費清潔費每天 ' + fmt(utilFee()) + ' 另計';
+  renderPhotos();
+}
+function renderPhotos() {
+  const track = $('photoTrack');
+  track.innerHTML = [{ src: C.PHOTO_URL, caption: '' }].concat(C.GALLERY || []).map(g => '<img src="' + esc(g.src) + '" alt="' + esc(g.caption || C.VENUE_NAME) + '" data-cap="' + esc(g.caption) + '">').join('');
+  const update = () => {
+    const n = track.children.length, i = Math.min(n - 1, Math.round(track.scrollLeft / (track.clientWidth || 1)));
+    $('photoCount').textContent = (i + 1) + ' / ' + n; $('photoCount').style.display = n > 1 ? '' : 'none';
+    $('photoCap').textContent = n ? track.children[i].dataset.cap : '';
+  };
+  track.querySelectorAll('img').forEach((im, i) => { if (i) im.onerror = () => { im.remove(); update(); }; });
+  track.onscroll = update;
+  $('photoCount').onclick = () => { const n = track.children.length, i = Math.round(track.scrollLeft / track.clientWidth); track.scrollTo({ left: ((i + 1) % n) * track.clientWidth, behavior: 'smooth' }); };
+  $('photoCount').style.cursor = 'pointer';
+  update();
+}
+
 /* ---------- 初始化 ---------- */
 api('getInitData').then(data => {
   D = data; C = data.config; D.pending = D.pending || {};
@@ -512,7 +629,6 @@ api('getInitData').then(data => {
     s.time = s.start + '–' + s.end;
     s.entry = toHHMM(toMin(s.start) - C.EARLY_ENTRY_HOURS * 60);
   });
-  $('photo').src = C.PHOTO_URL;
   $('lineLink').href = lineUrl();
   $('lineText').textContent = '想了解更多，歡迎加 LINE 詢問 ' + C.LINE_ID;
   $('introDeposit').textContent = Math.round(C.DEPOSIT_RATE * 100);
@@ -520,35 +636,19 @@ api('getInitData').then(data => {
   $('orgName').textContent = C.ORG_NAME;
   $('venueName').textContent = C.VENUE_NAME;
   $('tagline').textContent = C.TAGLINE;
-  $('factSeats').textContent = C.SEATS;
-  $('factFloor').textContent = C.FLOOR.replace(/\s/g, '');
   $('desc').textContent = C.DESCRIPTION;
   $('address').textContent = C.ADDRESS;
   $('phone').textContent = C.PHONE;
   $('phoneLink').href = 'tel:' + C.PHONE.replace(/[^0-9+]/g, '');
-  $('infoLink').href = C.INFO_URL;
   $('seatHint').textContent = '上限 ' + C.SEATS + ' 人';
-  $('specsList').innerHTML = (C.SPECS || []).map(x => '<div><dt>' + esc(x.name) + '</dt><dd>' + esc(x.value) + '</dd></div>').join('');
-  $('specsBox').style.display = (C.SPECS || []).length ? '' : 'none';
-  $('calFoot').innerHTML = '僅開放從今天算起一年內的預約<br>活動 ' + esc(C.MIN_DAYS_AHEAD) + ' 天內的急件，請直接 LINE 或來電洽詢<br>' +
-    C.SLOTS.map(s => esc(s.label) + ' ' + esc(s.time)).join('　') + '<br>每個時段皆可提前 ' + esc(C.EARLY_ENTRY_HOURS) + ' 小時進場';
-  $('calcNotes').innerHTML = [
-    '每時段 3 小時，場地費 ' + fmt(C.RENT_PER_SLOT) + '；電費及清潔費另計，' + fmt(C.UTILITY_PER_HOUR) + '／時',
-    '開放時段：' + C.SLOTS.map(s => s.time).join('、'),
-    extraRule(),
-    '跨時段（例如 11:00–14:00）：預約前後兩個時段，以 2 個時段計費',
-    C.DEPOSIT_RATE ? '核准後 ' + C.DEPOSIT_DAYS + ' 天內付訂金 ' + Math.round(C.DEPOSIT_RATE * 100) + '%，才算預約成功' : '',
-    '活動 ' + C.MIN_DAYS_AHEAD + ' 天內的急件，請直接 LINE 或來電洽詢',
-    '有任何問題歡迎加 LINE ' + C.LINE_ID + ' 或來電 ' + C.PHONE,
-  ].filter(Boolean).map((t, i) => (i + 1) + '. ' + esc(t)).join('<br>');
-  $('exHint').textContent = '佈置、彩排或延後結束，每半小時 ' + fmt(C.EXTRA_PER_HALF_HOUR);
-  $('submitNote').textContent = '送出後為「待審核」，承辦人 2 個工作天內回覆；核准後 ' + C.DEPOSIT_DAYS + ' 天內付訂金才算預約成功';
-  renderRules(); renderPrivacy();
+  renderIntro();
+  $('calFoot').innerHTML = '僅開放從今天算起一年內的預約<br>活動 ' + esc(C.MIN_DAYS_AHEAD) + ' 天內的急件，請直接 LINE 或來電洽詢';
+  $('submitNote').textContent = '送出後才會保留時段，承辦人 2 個工作天內回覆；核准後 ' + C.DEPOSIT_DAYS + ' 天內付訂金才算預約成功';
+  renderRules(); renderFaq(); renderPrivacy();
 
   const [ty, tm] = D.minDate.split('-').map(Number);
   state.y = ty; state.m = tm - 1;
-  state.calcSlots = [C.SLOTS[0].id];
-  renderTypes(); renderEquip(); renderCalendar(); renderCalc();
+  renderTypes(); renderFormIncluded(); renderAddonForms(); renderCalendar();
   try { if (!localStorage.getItem('phIntroSeen')) { openModal('introModal'); localStorage.setItem('phIntroSeen', '1'); } } catch (e) {}
 }).catch(e => {
   $('calGrid').innerHTML = '<div class="loading" style="grid-column:1/-1">載入失敗，請重新整理頁面<br>' + esc(e.message || e) + '</div>';
@@ -559,6 +659,8 @@ document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () =>
 function switchTab(name) {
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name));
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + name));
+  const bar = name !== 'slots';
+  $('bookBar').style.display = bar ? '' : 'none'; document.body.classList.toggle('has-bar', bar);
   window.scrollTo({ top: document.querySelector('header.top').offsetTop, behavior: 'smooth' });
 }
 
@@ -628,7 +730,7 @@ function openSlotModal(dateStr) {
 function renderSlotList() {
   $('slotModalList').innerHTML = C.SLOTS.map(s => {
     const st = slotState(pick.date, s.id), sel = pick.slots.indexOf(s.id) !== -1;
-    const label = st === 'booked' ? '已被預約' : st === 'pending' ? '洽談中' : st === 'closed' ? '不開放' : fmt(C.RENT_PER_SLOT + 3 * C.UTILITY_PER_HOUR);
+    const label = st === 'booked' ? '已被預約' : st === 'pending' ? '洽談中' : st === 'closed' ? '不開放' : fmt(C.RENT_PER_SLOT);
     return '<button class="slot-opt' + (st !== 'open' ? ' disabled' : sel ? ' selected' : '') + '" data-id="' + s.id + '"' + (st !== 'open' ? ' disabled' : '') + '>' +
       '<span class="box"></span><div><div class="nm">' + esc(s.label) + '</div><div class="tm">' + esc(s.time) + ' · ' + esc(s.entry) + ' 可進場</div></div><span class="st">' + label + '</span></button>';
   }).join('');
@@ -641,7 +743,7 @@ function renderSlotList() {
 }
 $('slotNext').onclick = () => {
   const slots = pick.slots.slice().sort((a, b) => slotIdx(a) - slotIdx(b));
-  if (pick.idx === -1) state.items.push({ date: pick.date, slots, cross: false, extraHours: 0 });
+  if (pick.idx === -1) state.items.push({ date: pick.date, slots, extraHours: 0 });
   else state.items[pick.idx].slots = slots;
   state.items.sort((a, b) => a.date < b.date ? -1 : 1);
   closeModal('slotModal'); showForm();
@@ -658,101 +760,142 @@ function showCalendar() { $('formWrap').style.display = 'none'; $('calWrap').sty
 $('backToCal').onclick = showCalendar;
 $('addDate').onclick = () => { showCalendar(); scrollToTabs(); toast('請點選要新增的日期'); };
 
-/* ---------- 跨時段：勾選後把「最早那一場」的前一時段一起預約（以兩個時段計費） ---------- */
-function crossInfo(it) {
-  const first = slotIdx(it.slots[0]);
-  if (first <= 0) return null;
-  const prev = C.SLOTS[first - 1];
-  return { prev, cur: C.SLOTS[first], available: slotState(it.date, prev.id) === 'open' };
+// 加時＝場次開始前提早進場；延伸到前一場的時間時，前一場也要一起鎖住
+const entryAt = (it, h) => toMin(slotById(it.slots[0]).start) - (C.EARLY_ENTRY_HOURS + h) * 60;
+function lockedSlots(it, h) {
+  if (!h) return [];
+  const from = entryAt(it, h);
+  return C.SLOTS.slice(0, slotIdx(it.slots[0])).filter(s => toMin(s.end) > from).map(s => s.id);
 }
-function normalizeCross(it) {
-  const info = crossInfo(it);
-  if (!info || !info.available) it.cross = false;
-  return info;
-}
-// 實際預約的時段（含跨時段帶進來的前一時段）
-function effSlots(it) {
-  const info = it.cross && crossInfo(it);
-  return info && info.available ? [info.prev.id].concat(it.slots) : it.slots;
-}
-function extraOptions(sel) {
+const extraOk = (it, h) => lockedSlots(it, h).every(id => slotState(it.date, id) === 'open');
+function extraOptions(it) {
   let o = '';
   for (let h = 0; h <= C.MAX_EXTRA_HOURS; h += 0.5) {
-    o += '<option value="' + h + '"' + (h === sel ? ' selected' : '') + '>' + (h ? h + ' 小時（+' + fmt(h * 2 * C.EXTRA_PER_HALF_HOUR) + '）' : '不需要') + '</option>';
+    const ok = extraOk(it, h);
+    o += '<option value="' + h + '"' + (h === it.extraHours ? ' selected' : '') + (ok ? '' : ' disabled') + '>' +
+      (h ? h + ' 小時，' + toHHMM(entryAt(it, h)) + ' 進場' + (ok ? '（+' + fmt(h * 2 * C.EXTRA_PER_HALF_HOUR) + '）' : '（前一場已有人預約）') : '不需要') + '</option>';
   }
   return o;
 }
 function renderItems() {
   const multi = state.items.length > 1;
   $('itemList').innerHTML = state.items.map((it, i) => {
-    const info = normalizeCross(it), slots = effSlots(it);
+    const slots = it.slots;
+    while (it.extraHours && !extraOk(it, it.extraHours)) it.extraHours -= 0.5;
+    const locked = lockedSlots(it, it.extraHours);
     let h = '<div class="item" data-i="' + i + '"><div class="picked"><div>' +
       '<div class="d">' + (multi ? '<span class="no">' + (i + 1) + '</span>' : '') + prettyDate(it.date) + '</div>' +
       '<div class="s">' + slots.map(id => esc(slotById(id).label) + ' ' + esc(slotById(id).time) + '（' + esc(slotById(id).entry) + ' 可進場）').join('<br>') + '</div></div>' +
       '<div class="item-btns"><button data-act="edit">修改</button>' + (multi ? '<button class="del" data-act="del">刪除</button>' : '') + '</div></div>';
-    if (info) {
-      const { prev, cur } = info;
-      h += '<div class="toggle' + (info.available ? '' : ' disabled') + (it.cross ? ' on' : '') + '" data-act="cross" style="margin-top:10px"><div class="txt">活動需要跨時段<small>' +
-        (info.available ? '例如 11:00 開始：開啟後一併預約「' + esc(prev.label) + '」＋「' + esc(cur.label) + '」，以 2 個時段計費'
-          : '前一時段（' + esc(prev.label) + '）已有人預約或不開放，這天無法跨時段') +
-        '</small></div><span class="sw"></span></div>';
-    }
-    h += '<div class="field" style="margin-top:12px"><label>加時<small>佈置、彩排或延後結束</small></label>' +
-      '<select class="inp" data-act="extra">' + extraOptions(it.extraHours) + '</select></div>';
+    h += '<div class="field" style="margin-top:12px"><label>加時<small>場次開始前提早進場，最多 ' + C.MAX_EXTRA_HOURS + ' 小時</small></label>' +
+      '<select class="inp" data-act="extra">' + extraOptions(it) + '</select>' +
+      (locked.length ? '<div class="note">加時會用到「' + locked.map(id => esc(slotById(id).label)).join('、') + '」的時間，系統會一併保留，不另收該場費用</div>' : '') + '</div>';
     return h + '</div>';
-  }).join('') + '<div class="note" style="margin-top:0;margin-bottom:12px">' + esc(extraRule()) + '</div>';
+  }).join('');
 }
 $('itemList').addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
   const i = Number(b.closest('.item').dataset.i), it = state.items[i];
   if (b.dataset.act === 'edit') openSlotModal(it.date);
   else if (b.dataset.act === 'del') { state.items.splice(i, 1); showForm(); }
-  else if (b.dataset.act === 'cross' && !b.classList.contains('disabled')) { it.cross = !it.cross; renderItems(); renderBookTicket(); }
 });
 $('itemList').addEventListener('change', e => {
   const b = e.target.closest('select[data-act="extra"]'); if (!b) return;
   state.items[Number(b.closest('.item').dataset.i)].extraHours = Number(b.value);
-  renderBookTicket();
+  renderItems(); renderBookTicket();
 });
 
 function renderTypes() {
+  $('typeField').style.display = C.EVENT_TYPES.length ? '' : 'none';
   $('fType').innerHTML = C.EVENT_TYPES.map(t => '<button class="chip' + (state.type === t ? ' selected' : '') + '" data-t="' + esc(t) + '">' + esc(t) + '</button>').join('');
   $('fType').querySelectorAll('.chip').forEach(c => c.onclick = () => { state.type = state.type === c.dataset.t ? '' : c.dataset.t; renderTypes(); });
 }
 $('fAccessible').onclick = () => { state.accessible = !state.accessible; $('fAccessible').classList.toggle('on', state.accessible); };
 $('fGuests').addEventListener('input', () => { $('fGuests').value = $('fGuests').value.replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 65248)).replace(/\D/g, ''); });
 $('fGuests').addEventListener('blur', () => { if (Number($('fGuests').value) > C.SEATS) { $('fGuests').classList.add('err'); toast('演藝廳最多 ' + C.SEATS + ' 人', true); } });
-function renderEquip() {
-  const list = C.EQUIPMENT || [];
-  $('equipField').style.display = list.length ? '' : 'none';
-  $('fEquip').innerHTML = list.map(t => '<button class="chip' + (state.equipment.indexOf(t) !== -1 ? ' selected' : '') + '" data-t="' + esc(t) + '">' + esc(t) + '</button>').join('');
-  $('fEquip').querySelectorAll('.chip').forEach(c => c.onclick = () => {
-    const i = state.equipment.indexOf(c.dataset.t);
-    if (i === -1) state.equipment.push(c.dataset.t); else state.equipment.splice(i, 1);
-    renderEquip();
-  });
+function renderFormIncluded() {
+  // 只列和加購有關的項目，完整清單在「場地介紹」
+  const list = [].concat(...(C.INCLUDED || []).map(g => typeof g === 'string' ? [g] : g.items)).filter(t => /場勘|麥克風|休息室/.test(t));
+  $('formInc').style.display = list.length ? '' : 'none';
+  $('formInc').innerHTML = '<b>租金已包含</b><br>' + esc(list.map(t => t.replace(/（.*）$/, '')).join('、'));
 }
 
-function ticketHTML(title, p, slotCount, days, extraLines) {
+/* ---------- 加購 ---------- */
+function renderAddons(boxId, qty, onChange, pick) {
+  const box = $(boxId), list = (C.ADDONS || []).filter(pick), cap = a => a.max || 99;
+  box.innerHTML = list.map(a => '<div class="people-row addon" data-id="' + esc(a.id) + '"><div class="people-info"><div class="t">' + esc(a.name) + '</div><small>' +
+    esc([addonPrice(a), a.max ? '最多 ' + a.max + ' ' + a.unit : '', a.note].filter(Boolean).join(' · ')) + '</small></div>' +
+    '<div class="stepper"><button type="button" data-d="-1" aria-label="減少' + esc(a.name) + '">−</button><input inputmode="numeric" maxlength="2" aria-label="' + esc(a.name) + '數量"><button type="button" data-d="1" aria-label="增加' + esc(a.name) + '">+</button></div></div>').join('');
+  list.forEach((a, i) => {
+    const row = box.children[i], inp = row.querySelector('input'), [minus, plus] = row.querySelectorAll('button');
+    const set = (n, typing) => {
+      if (n > cap(a)) { n = cap(a); toast(a.name + '最多 ' + n + ' ' + a.unit, true); }
+      n = Math.max(0, n); if (n) qty[a.id] = n; else delete qty[a.id];
+      if (!(typing && inp.value === '')) inp.value = n;
+      minus.disabled = !n; plus.disabled = n >= cap(a); onChange();
+    };
+    inp.value = qty[a.id] || 0; minus.disabled = !qty[a.id]; plus.disabled = (qty[a.id] || 0) >= cap(a);
+    minus.onclick = () => set((qty[a.id] || 0) - 1); plus.onclick = () => set((qty[a.id] || 0) + 1);
+    inp.onfocus = () => inp.select();
+    inp.oninput = () => { inp.value = inp.value.replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 65248)).replace(/\D/g, ''); set(Number(inp.value), true); };
+    inp.onblur = () => { inp.value = qty[a.id] || 0; };
+  });
+}
+function renderAddonForms() {
+  const isVisit = a => a.id === 'visit', list = C.ADDONS || [];
+  $('visitCard').style.display = list.some(isVisit) ? '' : 'none';
+  $('addonCard').style.display = list.some(a => !isVisit(a)) ? '' : 'none';
+  renderAddons('fVisit', state.addons, renderBookTicket, isVisit);
+  renderAddons('fAddons', state.addons, renderBookTicket, a => !isVisit(a));
+}
+
+/* ---------- 場勘日期：免費 1 次＋加購次數，每次都要填 ---------- */
+const shiftDay = (d, n) => new Date(Date.parse(d + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+const firstUseDate = () => state.items.map(it => it.date).sort()[0];
+const needVisit = () => (C.ADDONS || []).some(a => a.id === 'visit');
+function visitError(v) {
+  if (!v) return '請填寫場勘日期';
+  if (v <= D.today || v >= firstUseDate()) return '場勘日期需在明天到活動前一天之間';
+  const wd = new Date(v + 'T12:00:00Z').getUTCDay();
+  if (wd === 0 || wd === 6) return '場勘限平日，請改選週一到週五';
+  if (D.closed[v] && D.closed[v].slots === 'ALL') return '這天不開放場勘，請改選其他日期';
+  return '';
+}
+function renderVisitDates() {
+  if (!needVisit() || !state.items.length) return;
+  const box = $('visitDates'), n = 1 + (state.addons.visit || 0);
+  state.visitDates = Array.from({ length: n }, (_, i) => state.visitDates[i] || '');
+  if (box.children.length !== n) {
+    box.innerHTML = state.visitDates.map((v, i) => '<div class="field"><label for="fVisit' + i + '">第 ' + (i + 1) + ' 次場勘日期<span class="req">*</span><small>' + (i ? '加購' : '免費') + '</small></label><input class="inp" type="date" id="fVisit' + i + '"></div>').join('');
+    box.querySelectorAll('input').forEach((inp, i) => {
+      inp.value = state.visitDates[i];
+      inp.onchange = () => { state.visitDates[i] = inp.value; inp.classList.remove('err'); };
+      inp.onblur = () => { const msg = inp.value && visitError(inp.value); if (msg) { inp.classList.add('err'); toast(msg, true); } };
+    });
+  }
+  box.querySelectorAll('input').forEach(inp => { inp.min = shiftDay(D.today, 1); inp.max = shiftDay(firstUseDate(), -1); });
+}
+
+function ticketHTML(title, p, slotCount, extraLines) {
   let h = '<div class="ticket-h">' + title + '</div>' + (extraLines || '');
-  h += '<div class="tline"><span class="l">場地費<small>' + fmt(C.RENT_PER_SLOT) + ' × ' + slotCount + ' 時段' + (days > 1 ? ' × ' + days + ' 天' : '') + '</small></span><span class="v">' + fmt(p.rent) + '</span></div>';
-  h += '<div class="tline"><span class="l">電費及清潔費<small>' + fmt(C.UTILITY_PER_HOUR) + ' × ' + p.hours + ' 小時</small></span><span class="v">' + fmt(p.utility) + '</span></div>';
+  h += '<div class="tline"><span class="l">場地費<small>' + fmt(C.RENT_PER_SLOT) + ' × ' + slotCount + ' 時段' + '</small></span><span class="v">' + fmt(p.rent) + '</span></div>';
+  h += '<div class="tline"><span class="l">電費及清潔費<small>' + fmt(utilFee()) + ' × ' + p.utilDays + ' 天（每天收一次）</small></span><span class="v">' + fmt(p.utility) + '</span></div>';
   if (p.extraFee) h += '<div class="tline"><span class="l">加時費<small>' + fmt(C.EXTRA_PER_HALF_HOUR) + ' × ' + Math.round(p.extraHours * 2) + ' 個半小時</small></span><span class="v">' + fmt(p.extraFee) + '</span></div>';
+  p.addons.forEach(a => h += '<div class="tline"><span class="l">加購：' + esc(a.name) + '<small>' + fmt(a.price) + ' × ' + a.qty + ' ' + esc(a.unit) + (PER[a.per] ? ' × ' + a.times + ' ' + PER[a.per] : '') + '</small></span><span class="v">' + fmt(a.fee) + '</span></div>');
   h += '<div class="ticket-total"><span class="l">預估總金額</span><span class="amt"><small>NT$</small>' + p.total.toLocaleString('en-US') + '</span></div>';
-  if (days > 1) h += '<div class="ticket-per">平均每天約 ' + fmt(Math.round(p.total / days)) + '</div>';
   if (p.deposit) h += '<div class="split"><div class="split-box deposit"><span>訂金 ' + Math.round(C.DEPOSIT_RATE * 100) + '%</span><b>' + fmt(p.deposit) + '</b></div><div class="split-box"><span>尾款 ' + (100 - Math.round(C.DEPOSIT_RATE * 100)) + '%</span><b>' + fmt(p.balance) + '</b></div></div>';
   return h;
 }
 function renderBookTicket() {
-  const per = C.RENT_PER_SLOT + 3 * C.UTILITY_PER_HOUR;
+  renderVisitDates();
   let n = 0, x = 0;
   const lines = state.items.map(it => {
-    const slots = effSlots(it); n += slots.length; x += it.extraHours;
-    const sub = slots.map(id => esc(slotById(id).label)).join('、') + (it.cross ? '（跨時段）' : '') + (it.extraHours ? '＋加時 ' + it.extraHours + ' 小時' : '');
+    const slots = it.slots; n += slots.length; x += it.extraHours;
+    const sub = slots.map(id => esc(slotById(id).label)).join('、') + (it.extraHours ? '＋加時 ' + it.extraHours + ' 小時' : '');
     return '<div class="tline"><span class="l">' + prettyDate(it.date) + '<small>' + sub + '</small></span><span class="v">' +
-      fmt(slots.length * per + Math.round(it.extraHours * 2) * C.EXTRA_PER_HALF_HOUR) + '</span></div>';
+      slots.length + ' 時段</span></div>';
   }).join('');
-  $('bookTicket').innerHTML = ticketHTML('— 預約明細 —', calc(n, 1, x), n, 1, lines);
+  $('bookTicket').innerHTML = ticketHTML('— 預約明細 —', calc(n, x, state.addons, state.items.length), n, lines);
 }
 
 function copyText(text) {
@@ -770,7 +913,7 @@ function copyText(text) {
 }
 let lastLineText = '';
 const itemText = it => prettyDate(it.date) + ' ' + it.slots.map(id => slotById(id).label + ' ' + slotById(id).time).join('、') +
-  (it.cross ? '（跨時段）' : '') + (it.extraHours ? '＋加時 ' + it.extraHours + ' 小時' : '');
+  (it.extraHours ? '＋加時 ' + it.extraHours + ' 小時' : '');
 
 document.querySelectorAll('#formWrap .inp').forEach(el => el.addEventListener('input', () => el.classList.remove('err')));
 // 發票抬頭／發票 Email 自動帶入：客人沒自己改過就跟著同步；改過之後清空會再恢復同步
@@ -791,19 +934,49 @@ function renderPrivacy() {
   ].map(([k, v]) => '・' + k + '：' + esc(v)).join('<br>') +
     '<br>・您可以隨時向我們查詢、閱覽、更正，或請求刪除您的個人資料<br>・若不同意，將無法受理線上申請';
 }
+function renderFaq() {
+  const list = [
+    ['怎麼查詢檔期？', '「可預約時段」的月曆會顯示目前檔期，開放預約 ' + C.MIN_DAYS_AHEAD + ' 天後到一年內的日期。'],
+    ['申請要準備什麼文件？', '線上填完資料送出即可，不需要另外下載申請表或附活動企劃書。'],
+    ['活動當天館方會提供哪些協助？', '館方會提供燈光、音響與吊桿的操作說明指南，並協助搬運加購的桌椅。現場不提供技術人員與前台服務人員。'],
+    ['可以提前進場佈置嗎？', '每個時段可免費提前 ' + C.EARLY_ENTRY_HOURS + ' 小時進場。需要更早，可在申請時選擇加時，最多 ' + C.MAX_EXTRA_HOURS + ' 小時；再更早請加訂前一場。'],
+    ['器材可以提前寄到嗎？', '活動前一天 06:00–22:00 可協助收貨，不收保管費。更早送達的話，每提前一天收保管費 3,000 元，不分大小。'],
+    ['可以在場內飲食或擺放茶點嗎？', '演藝廳內禁止飲食，茶點請勿帶入場內。'],
+    ['活動結束後的垃圾怎麼處理？', '請將場地恢復原狀，並自行清運活動產生的垃圾，包含花籃、道具與餐盒等。'],
+    ['有哪些東西不能帶進場？', '禁止攜帶易燃、易爆、有毒物品及寵物入場，導盲犬除外。'],
+    ['租借場地有優惠嗎？', '市內學校藝術才能班的畢業成果發表，每校每年一場免收場地費，電費清潔費照收。'],
+    ['有停車場嗎？', '有戶外平面及地下停車場，汽車每小時 50 元；機車停戶外，免費。'],
+  ];
+  $('faqList').innerHTML = list.map(([q, a]) => '<details class="acc"><summary>' + esc(q) + '</summary><p>' + esc(a) + '</p></details>').join('');
+}
 function renderRules() {
   const pct = Math.round(C.DEPOSIT_RATE * 100);
-  $('rulesList').innerHTML = [
-    '線上申請為<b>預約詢問</b>，承辦人 2 個工作天內回覆，核准後 ' + C.DEPOSIT_DAYS + ' 天內付訂金（總額 ' + pct + '%），逾期釋放時段，<b>付訂金才算預約成功</b>。',
-    '尾款於活動 14 天前付清；依實際使用量計算的費用於活動當天結算。',
-    '不另收保證金，訂金兼作保證金；設備或場地損壞照價賠償。對外開放、人多的活動須投保公共意外責任險。',
-    '<b>取消</b>：訂金不退。活動 14 天前書面通知（Email 或 LINE 留言），退還已付尾款；14 天內取消退一半；當天未到不退。',
-    '<b>延期</b>：活動 14 天前申請，限 6 個月內檔期、限一次。',
-    '颱風、地震等不可抗力或政府宣布停班停課：可免費延期或無息全額退費。館方因公務收回檔期，30 天前通知並全額退費。',
-    '<b>不受理</b>：違法、宗教儀式或法會、選舉或政黨造勢、婚喪喜慶宴會、轉租、與申請內容不符的活動。',
-    '人數不超過 ' + C.SEATS + ' 席、不可加座位、不可使用泡棉雙面膠；未成年或學生社團須有老師或成年負責人在場。',
-    '市內學校藝術才能班的畢業成果發表，每校每年一場，免收場地費，電費清潔費照收。',
-  ].map(t => '<li>' + t + '</li>').join('');
+  const groups = [
+    ['預約與付款', [
+      '線上申請為<b>預約詢問</b>，承辦人 2 個工作天內回覆。',
+      '核准後 ' + C.DEPOSIT_DAYS + ' 天內付訂金（總額 ' + pct + '%），逾期釋放時段，<b>付訂金才算預約成功</b>。',
+      '尾款於活動 14 天前付清；依實際使用量計算的費用於活動當天結算。',
+      '不另收保證金，訂金兼作保證金。',
+    ]],
+    ['設備與場地使用', [
+      '燈光、音響、舞台吊桿與布幕由使用單位自行操作；設備或場地損壞照價賠償。',
+      '場勘限平日，週六、週日及國定假日不開放。',
+      '人數不超過 ' + C.SEATS + ' 席、不可加座位、不可使用泡棉雙面膠。',
+      '對外開放、人多的活動須投保公共意外責任險。',
+      '未成年或學生社團須有老師或成年負責人在場。',
+    ]],
+    ['取消與延期', [
+      '<b>取消</b>：訂金不退。活動 14 天前書面通知（Email 或 LINE 留言），退還已付尾款；14 天內取消退一半；當天未到不退。',
+      '<b>延期</b>：活動 14 天前申請，限 6 個月內檔期、限一次。',
+      '颱風、地震等不可抗力或政府宣布停班停課：可免費延期或無息全額退費。',
+      '館方因公務收回檔期，30 天前通知並全額退費。',
+    ]],
+    ['不受理的活動', [
+      '違法、宗教儀式或法會、選舉或政黨造勢、婚喪喜慶宴會、轉租、與申請內容不符的活動。',
+    ]],
+  ];
+  $('rulesList').innerHTML = groups.map(([t, list], i) => '<details class="acc"' + (i ? '' : ' open') + '><summary>' + t + '</summary><ul>' +
+    list.map(x => '<li>' + x + '</li>').join('') + '</ul></details>').join('');
 }
 $('privacyToggle').addEventListener('click', e => {
   e.preventDefault();
@@ -811,7 +984,7 @@ $('privacyToggle').addEventListener('click', e => {
   box.style.display = show ? 'block' : 'none';
 });
 $('rulesLink').addEventListener('click', e => { e.preventDefault(); switchTab('rules'); });
-$('rulesBook').onclick = () => switchTab('slots');
+$('barBook').onclick = () => switchTab('slots');
 $('fConsent').addEventListener('change', () => $('consentRow').classList.remove('err'));
 $('fTaxId').addEventListener('input', () => { $('fTaxId').value = $('fTaxId').value.replace(/\D/g, '').slice(0, 8); });
 $('submitBtn').onclick = () => {
@@ -825,6 +998,10 @@ $('submitBtn').onclick = () => {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $('fEmail').classList.add('err'); return toast('Email 格式看起來不太對', true); }
   const guests = Number($('fGuests').value);
   if (!(guests >= 1 && guests <= C.SEATS)) { $('fGuests').classList.add('err'); $('fGuests').focus(); return toast('預估人數請填 1–' + C.SEATS + ' 人', true); }
+  if (needVisit()) {
+    const bad = state.visitDates.findIndex(visitError);
+    if (bad !== -1) { const el = $('fVisit' + bad); el.classList.add('err'); el.focus(); return toast(visitError(state.visitDates[bad]), true); }
+  }
   const taxId = $('fTaxId').value.trim();
   if (taxId && !/^\d{8}$/.test(taxId)) { $('fTaxId').classList.add('err'); $('fTaxId').focus(); return toast('統一編號需為 8 位數字', true); }
   const invTitle = $('fInvTitle').value.trim() || $('fOrg').value.trim();
@@ -833,16 +1010,16 @@ $('submitBtn').onclick = () => {
   if (!$('fConsent').checked) { $('consentRow').classList.add('err'); $('consentRow').scrollIntoView({ block: 'center', behavior: 'smooth' }); return toast('請先勾選同意個人資料蒐集告知', true); }
 
   const form = {
-    items: state.items.map(it => ({ date: it.date, slots: it.slots.slice(), cross: effSlots(it).length > it.slots.length, extraHours: it.extraHours })),
+    items: state.items.map(it => ({ date: it.date, slots: it.slots.slice(), extraHours: it.extraHours })),
     consent: true, website: $('fWebsite').value,
     org: $('fOrg').value, name: $('fName').value, phone: $('fPhone').value, email: email,
     taxId: taxId, invoiceTitle: invTitle, invoiceEmail: invEmail,
     eventName: $('fEvent').value, eventType: state.type, guests: $('fGuests').value,
-    accessible: state.accessible, equipment: state.equipment.slice(), note: $('fNote').value,
+    accessible: state.accessible, addons: Object.assign({}, state.addons), visitDates: state.visitDates.slice(), note: $('fNote').value,
   };
   const btn = $('submitBtn'); btn.disabled = true; btn.innerHTML = '<span class="spin"></span>預約中…';
   api('submitBooking', form).then(res => {
-    res.items.forEach(it => (D.pending[it.date] = D.pending[it.date] || []).push(...it.slots));
+    res.items.forEach(it => (D.pending[it.date] = D.pending[it.date] || []).push(...it.slots, ...lockedSlots({ date: it.date, slots: it.slots }, it.extraHours)));
     const p = res.price, pct = Math.round(C.DEPOSIT_RATE * 100);
     const lines = ['預約編號：' + res.id];
     if (res.items.length === 1) lines.push('日期時段：' + itemText(res.items[0]));
@@ -852,7 +1029,8 @@ $('submitBtn').onclick = () => {
       '聯絡人：' + form.name.trim() + ' ' + form.phone.trim(),
       '發票：' + (taxId ? '統編 ' + taxId + '／' : '') + invTitle,
       '活動：' + form.eventName.trim() + (state.type ? '（' + state.type + '）' : '') + '，約 ' + form.guests + ' 人',
-      ...(form.equipment.length ? ['設備需求：' + form.equipment.join('、')] : []),
+      ...(form.visitDates.length ? ['場勘：' + form.visitDates.slice().sort().map(prettyDate).join('、')] : []),
+      ...((p.addons || []).length ? ['加購：' + p.addons.map(a => a.name + ' ' + a.qty + ' ' + a.unit).join('、') + '（NT' + fmt(p.addonFee) + '）'] : []),
       '預估金額：NT' + fmt(p.total) + (p.extraFee ? '（含加時費 NT' + fmt(p.extraFee) + '）' : '')
     );
     if (p.deposit) lines.push('訂金 ' + pct + '%：NT' + fmt(p.deposit) + '　尾款：NT' + fmt(p.balance));
@@ -878,8 +1056,8 @@ $('submitBtn').onclick = () => {
 $('doneClose').addEventListener('click', () => {
   ['fOrg', 'fTaxId', 'fInvTitle', 'fName', 'fPhone', 'fEmail', 'fInvEmail', 'fEvent', 'fGuests', 'fNote', 'fWebsite'].forEach(id => { $(id).value = ''; $(id).dataset.own = ''; });
   $('fConsent').checked = false; $('privacyBox').style.display = 'none';
-  state.items = []; state.type = ''; state.accessible = false; state.equipment = [];
-  $('fAccessible').classList.remove('on'); renderTypes(); renderEquip();
+  state.items = []; state.type = ''; state.accessible = false; state.addons = {}; state.visitDates = []; $('visitDates').innerHTML = '';
+  $('fAccessible').classList.remove('on'); renderTypes(); renderAddonForms();
   showCalendar();
 });
 $('doneLine').onclick = () => {
@@ -893,31 +1071,6 @@ $('doneLine').onclick = () => {
   copied.then(ok => toast(ok ? '預約單已複製，貼到 LINE 送出即可' : '請手動複製上方預約單內容', !ok));
 };
 
-/* ---------- 試算 ---------- */
-function renderCalc() {
-  $('calcSlots').innerHTML = C.SLOTS.map(s => {
-    const sel = state.calcSlots.indexOf(s.id) !== -1;
-    return '<button class="slot-opt' + (sel ? ' selected' : '') + '" data-id="' + s.id + '"><span class="box"></span><div><div class="nm">' + esc(s.label) + '</div><div class="tm">' + esc(s.time) + ' · ' + esc(s.entry) + ' 可進場</div></div><span class="st">3 小時</span></button>';
-  }).join('');
-  $('calcSlots').querySelectorAll('.slot-opt').forEach(b => b.onclick = () => {
-    const i = state.calcSlots.indexOf(b.dataset.id);
-    i === -1 ? state.calcSlots.push(b.dataset.id) : state.calcSlots.splice(i, 1);
-    renderCalc();
-  });
-  $('dayVal').textContent = state.days;
-  $('dayMinus').disabled = state.days <= 1;
-  const n = state.calcSlots.length;
-  if (!n) { $('exVal').textContent = state.calcExtra; $('calcTicket').innerHTML = '<div class="ticket-h">— 試算結果 —</div><div style="text-align:center;font-size:13px;color:#c3d3c8;padding:10px 0 6px">請先選擇至少一個時段</div>'; return; }
-  $('exVal').textContent = state.calcExtra;
-  $('exMinus').disabled = state.calcExtra <= 0;
-  $('exPlus').disabled = state.calcExtra >= C.MAX_EXTRA_HOURS;
-  $('calcTicket').innerHTML = ticketHTML('— 試算結果 —', calc(n, state.days, state.calcExtra * state.days), n, state.days);
-}
-$('exMinus').onclick = () => { if (state.calcExtra > 0) { state.calcExtra -= 0.5; renderCalc(); } };
-$('exPlus').onclick = () => { if (state.calcExtra < C.MAX_EXTRA_HOURS) { state.calcExtra += 0.5; renderCalc(); } };
-$('dayMinus').onclick = () => { if (state.days > 1) { state.days--; renderCalc(); } };
-$('dayPlus').onclick = () => { if (state.days < 30) { state.days++; renderCalc(); } };
-$('goBook').onclick = () => switchTab('slots');
 </script>
 </body>
 </html>
