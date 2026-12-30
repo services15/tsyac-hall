@@ -3,8 +3,21 @@
 <head>
 <base target="_top">
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>演藝廳｜場地租借預約</title>
+<meta name="description" content="約 370 個座位，設有無障礙座席，配備投影、音效與燈光控制系統及舞台布幕，適合講座、成果發表會及大型研討會。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:url" content="https://pac.ls-sport.tw/">
+<meta property="og:site_name" content="桃園市南區青少年活動中心">
+<meta property="og:title" content="演藝廳｜場地租借預約">
+<meta property="og:description" content="線上查詢檔期、試算費用、送出預約申請。約 370 個座位，位於桃園市平鎮區。">
+<meta property="og:image" content="https://pac.ls-sport.tw/images/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="images/icon.png">
+<link rel="apple-touch-icon" href="images/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600;700;900&family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -120,6 +133,12 @@ main{max-width:480px;margin:0 auto;padding:20px 18px 0}
 .field label small{font-weight:400;color:var(--ink-soft);margin-left:4px}
 .inp{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:14px;background:#fff;color:var(--ink);outline:none;transition:border-color .15s}
 .inp:focus{border-color:var(--brand)}
+@media (pointer:coarse){.inp{font-size:16px}} /* 小於 16px 時 iPhone 點輸入框會自動放大整頁 */
+.photo-count:empty,.photo-cap:empty{display:none}
+body.wait .book-bar{display:none}
+.load-box{margin:22px 0 28px;padding:18px;border-radius:12px;background:var(--gray-tint);font-size:14px;line-height:1.8;text-align:center;color:var(--ink-soft)}
+.load-box b{display:block;color:var(--ink);font-size:15px}
+.load-box .btn{margin-top:12px;width:100%}
 .inp.err{border-color:var(--hot)}
 .inp[type=date]{min-width:0;min-height:44px;-webkit-appearance:none;appearance:none}
 textarea.inp{resize:vertical;min-height:76px;line-height:1.6}
@@ -260,19 +279,19 @@ body.has-bar{padding-bottom:104px}
 @keyframes sp{to{transform:rotate(360deg)}}
 </style>
 </head>
-<body class="has-bar">
+<body class="has-bar wait">
 
 <div class="banner">
-  <div class="photo-slot"><div class="photo-track" id="photoTrack"></div><span class="photo-cap" id="photoCap"></span><span class="photo-count" id="photoCount"></span></div>
+  <div class="photo-slot"><div class="photo-track" id="photoTrack"><img src="https://app2.chiefpay.com/ImageWeb/ms/copywrite/ADV_20261203123250_4560.JPG" alt="演藝廳" data-cap=""></div><span class="photo-cap" id="photoCap"></span><span class="photo-count" id="photoCount"></span></div>
   <div class="brand-block">
-    <div class="brand-org" id="orgName"></div>
-    <div class="brand-name" id="venueName"></div>
-    <div class="brand-tag" id="tagline"></div>
+    <div class="brand-org" id="orgName">桃園市南區青少年活動中心</div>
+    <div class="brand-name" id="venueName">演藝廳</div>
+    <div class="brand-tag" id="tagline">場地租借 · 線上預約</div>
   </div>
   <div class="brand-info">
-    <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span id="address"></span></div>
-    <a class="row" id="phoneLink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.32 1.85.55 2.81.68A2 2 0 0 1 22 16.92Z"/></svg><span id="phone"></span></a>
-    <a class="row" id="lineLink" target="_blank" rel="noopener" style="text-decoration:underline;color:var(--brand-deep)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.48 3 2 6.74 2 11.25c0 2.56 1.47 4.84 3.77 6.34-.14.51-.6 1.94-.7 2.27-.12.42.16.42.33.31.13-.09 2.08-1.41 2.93-1.99.84.13 1.72.2 2.67.2C17.52 18.38 22 14.65 22 10.13 22 6.61 17.52 3 12 3z"/></svg><span id="lineText"></span></a>
+    <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span id="address">桃園市平鎮區延平路一段 168 號</span></div>
+    <a class="row" id="phoneLink" href="tel:034910388"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.32 1.85.55 2.81.68A2 2 0 0 1 22 16.92Z"/></svg><span id="phone">03-491-0388</span></a>
+    <a class="row" id="lineLink" href="https://line.me/R/ti/p/%40tsyac" target="_blank" rel="noopener" style="text-decoration:underline;color:var(--brand-deep)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.48 3 2 6.74 2 11.25c0 2.56 1.47 4.84 3.77 6.34-.14.51-.6 1.94-.7 2.27-.12.42.16.42.33.31.13-.09 2.08-1.41 2.93-1.99.84.13 1.72.2 2.67.2C17.52 18.38 22 14.65 22 10.13 22 6.61 17.52 3 12 3z"/></svg><span id="lineText">想了解更多，歡迎加 LINE 詢問 @tsyac</span></a>
   </div>
 </div>
 
@@ -288,13 +307,14 @@ body.has-bar{padding-bottom:104px}
 </header>
 
 <main>
+  <div class="load-box" id="loadBox" role="status">檔期與場地資訊載入中…</div>
   <!-- ===== TAB 1：場地介紹 ===== -->
   <div class="view active" id="view-intro">
-    <section class="sec"><h3>空間介紹</h3><p id="desc"></p><div id="introFacts" style="margin-top:12px"></div></section>
-    <section class="sec" id="secSpecs"><h3>場地尺寸</h3><div id="specsList"></div></section>
-    <section class="sec" id="secPlan"><h3>平面圖</h3><a class="plan" id="planLink" target="_blank" rel="noopener"><img id="planImg" alt="演藝廳平面圖"></a><div class="sub">點圖可放大</div></section>
-    <section class="sec" id="secInc"><h3>提供的設備與服務</h3><div id="incList"></div></section>
-    <section class="sec" id="secNot"><h3>不提供</h3><div id="notList"></div></section>
+    <section class="sec"><h3>空間介紹</h3><p id="desc">約 370 個座位，設有無障礙座席，配備投影、音效與燈光控制系統及舞台布幕，適合講座、成果發表會及大型研討會。</p><div id="introFacts" style="margin-top:12px"></div></section>
+    <section class="sec" id="secSpecs" style="display:none"><h3>場地尺寸</h3><div id="specsList"></div></section>
+    <section class="sec" id="secPlan" style="display:none"><h3>平面圖</h3><a class="plan" id="planLink" target="_blank" rel="noopener"><img id="planImg" alt="演藝廳平面圖"></a><div class="sub">點圖可放大</div></section>
+    <section class="sec" id="secInc" style="display:none"><h3>提供的設備與服務</h3><div id="incList"></div></section>
+    <section class="sec" id="secNot" style="display:none"><h3>不提供</h3><div id="notList"></div></section>
   </div>
 
   <!-- ===== TAB 2：可預約時段 ===== -->
@@ -433,13 +453,18 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbyopVqsNxpUYYrMBU0hrLcL
 const IS_GAS = typeof google !== 'undefined' && google.script && google.script.run;
 const USE_MOCK = !IS_GAS && (location.protocol === 'file:' || /[?&]mock=1/.test(location.search));
 function fetchApi(fn, arg) {
-  const req = fn === 'getInitData'
-    ? fetch(API_URL + '?action=init&t=' + Date.now())
+  const init = fn === 'getInitData';
+  const load = () => {
+    const c = new AbortController(), t = setTimeout(() => c.abort(), 20000); // 後端沒回應時不要一直等
+    return fetch(API_URL + '?action=init&t=' + Date.now(), { signal: c.signal }).finally(() => clearTimeout(t));
+  };
+  const req = init
+    ? load().catch(() => new Promise(r => setTimeout(r, 1000)).then(load)) // 斷線先自動重試一次
     : fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'submit', form: arg }) });
   return req.then(r => r.json()).then(res => {
     if (!res.ok) throw new Error(res.error || '系統發生錯誤，請稍後再試');
     return res.data;
-  }, () => { throw new Error('連線失敗，請檢查網路後再試一次'); });
+  }, () => { throw new Error(init ? '連線失敗，請檢查網路後再試一次' : '連線中斷，請先查看信箱有沒有收到確認信，沒有再重新送出'); });
 }
 function api(fn, arg) {
   if (!IS_GAS && !USE_MOCK) return fetchApi(fn, arg);
@@ -521,7 +546,8 @@ const MOCK = {
       today: iso(t), minDate: add(14), maxDate: (() => { const d = new Date(t); d.setMonth(d.getMonth() + 12); d.setDate(d.getDate() - 1); return iso(d); })(),
       booked: { [add(19)]: ['AM', 'PM', 'EVE'], [add(22)]: ['PM'], [add(27)]: ['EVE'] },
       pending: { [add(20)]: ['AM', 'PM', 'EVE'], [add(23)]: ['AM'], [add(24)]: ['PM', 'EVE'] },
-      closed: { '2027-02-05': { slots: 'ALL', reason: '除夕' }, '2027-02-06': { slots: 'ALL', reason: '大年初一' } },
+      closed: { '2027-02-06': { slots: 'ALL', reason: '大年初一' }, '2027-02-07': { slots: 'ALL', reason: '大年初二' } },
+      visitClosed: { '2027-01-01': '元旦', '2027-02-05': '除夕' },
     };
   },
   submitBooking(f) {
@@ -538,6 +564,7 @@ let C, D;                        // config, data
 const state = { y: 0, m: 0, items: [], type: '', accessible: false, addons: {}, visitDates: [] };
 const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
 const toHHMM = n => String(Math.floor(n / 60)).padStart(2, '0') + ':' + String(n % 60).padStart(2, '0');
+const telLink = () => '<a href="tel:' + C.PHONE.replace(/[^0-9+]/g, '') + '" style="color:inherit;white-space:nowrap">' + esc(C.PHONE) + '</a>';
 const lineUrl = () => 'https://line.me/R/ti/p/' + encodeURIComponent(C.LINE_ID);
 const $ = id => document.getElementById(id);
 const fmt = n => '$' + Number(n).toLocaleString('en-US');
@@ -569,6 +596,10 @@ function toast(msg, err) {
   const t = $('toast'); t.textContent = msg; t.className = 'toast show' + (err ? ' err' : '');
   clearTimeout(t._h); t._h = setTimeout(() => t.className = 'toast' + (err ? ' err' : ''), 2600);
 }
+document.addEventListener('keydown', e => {
+  const open = e.key === 'Escape' && [...document.querySelectorAll('.modal-backdrop.show')].pop();
+  if (open) closeModal(open.id);
+});
 function openModal(id) { $(id).classList.add('show'); }
 function closeModal(id) { $(id).classList.remove('show'); }
 document.querySelectorAll('.modal-backdrop').forEach(m => {
@@ -609,7 +640,9 @@ function renderIntro() {
 }
 function renderPhotos() {
   const track = $('photoTrack');
-  track.innerHTML = [{ src: C.PHOTO_URL, caption: '' }].concat(C.GALLERY || []).map(g => '<img src="' + esc(g.src) + '" alt="' + esc(g.caption || C.VENUE_NAME) + '" data-cap="' + esc(g.caption) + '">').join('');
+  const first = track.querySelector('img'), keep = first && first.getAttribute('src') === C.PHOTO_URL; // 主圖已在網頁裡就不重載，避免閃一下
+  [...track.children].slice(keep ? 1 : 0).forEach(el => el.remove());
+  track.insertAdjacentHTML('beforeend', (keep ? [] : [{ src: C.PHOTO_URL, caption: '' }]).concat(C.GALLERY || []).map(g => '<img src="' + esc(g.src) + '" alt="' + esc(g.caption || C.VENUE_NAME) + '" data-cap="' + esc(g.caption) + '">').join(''));
   const update = () => {
     const n = track.children.length, i = Math.min(n - 1, Math.round(track.scrollLeft / (track.clientWidth || 1)));
     $('photoCount').textContent = (i + 1) + ' / ' + n; $('photoCount').style.display = n > 1 ? '' : 'none';
@@ -642,16 +675,23 @@ api('getInitData').then(data => {
   $('phoneLink').href = 'tel:' + C.PHONE.replace(/[^0-9+]/g, '');
   $('seatHint').textContent = '上限 ' + C.SEATS + ' 人';
   renderIntro();
-  $('calFoot').innerHTML = '僅開放從今天算起一年內的預約<br>活動 ' + esc(C.MIN_DAYS_AHEAD) + ' 天內的急件，請直接 LINE 或來電洽詢';
+  $('calFoot').innerHTML = '僅開放從今天算起一年內的預約<br>活動 ' + esc(C.MIN_DAYS_AHEAD) + ' 天內的急件，請直接打電話給場館諮詢 ' + telLink();
   $('submitNote').textContent = '送出後才會保留時段，承辦人 2 個工作天內回覆；核准後 ' + C.DEPOSIT_DAYS + ' 天內付訂金才算預約成功';
   renderRules(); renderFaq(); renderPrivacy();
 
   const [ty, tm] = D.minDate.split('-').map(Number);
   state.y = ty; state.m = tm - 1;
   renderTypes(); renderFormIncluded(); renderAddonForms(); renderCalendar();
+  $('loadBox').remove(); document.body.classList.remove('wait');
   try { if (!localStorage.getItem('phIntroSeen')) { openModal('introModal'); localStorage.setItem('phIntroSeen', '1'); } } catch (e) {}
 }).catch(e => {
-  $('calGrid').innerHTML = '<div class="loading" style="grid-column:1/-1">載入失敗，請重新整理頁面<br>' + esc(e.message || e) + '</div>';
+  console.error(e);
+  $('calGrid').innerHTML = '<div class="loading" style="grid-column:1/-1">暫時無法顯示檔期</div>';
+  const box = $('loadBox');
+  if (!box) return;
+  box.innerHTML = '<b>目前無法載入檔期與場地資訊</b>請稍後重新整理，或直接打電話、加 LINE 詢問' +
+    '<button class="btn btn-primary" type="button">重新整理</button>';
+  box.querySelector('button').onclick = () => location.reload();
 });
 
 /* ---------- tabs ---------- */
@@ -661,7 +701,7 @@ function switchTab(name) {
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + name));
   const bar = name !== 'slots';
   $('bookBar').style.display = bar ? '' : 'none'; document.body.classList.toggle('has-bar', bar);
-  window.scrollTo({ top: document.querySelector('header.top').offsetTop, behavior: 'smooth' });
+  scrollToTabs();
 }
 
 /* ---------- 月曆 ---------- */
@@ -750,7 +790,8 @@ $('slotNext').onclick = () => {
 };
 
 /* ---------- 填資料 ---------- */
-function scrollToTabs() { window.scrollTo({ top: document.querySelector('header.top').offsetTop, behavior: 'smooth' }); }
+// 分頁列是 sticky，捲動後 offsetTop 會變，所以用下方 main 的位置回推
+function scrollToTabs() { window.scrollTo({ top: document.querySelector('main').offsetTop - document.querySelector('header.top').offsetHeight, behavior: 'smooth' }); }
 function showForm() {
   if (!state.items.length) return showCalendar();
   $('calWrap').style.display = 'none'; $('formWrap').style.display = 'block';
@@ -858,7 +899,10 @@ function visitError(v) {
   if (v <= D.today || v >= firstUseDate()) return '場勘日期需在明天到活動前一天之間';
   const wd = new Date(v + 'T12:00:00Z').getUTCDay();
   if (wd === 0 || wd === 6) return '場勘限平日，請改選週一到週五';
+  const off = (D.visitClosed || {})[v];
+  if (off) return '這天是' + off + '，不開放場勘';
   if (D.closed[v] && D.closed[v].slots === 'ALL') return '這天不開放場勘，請改選其他日期';
+  if (state.visitDates.filter(x => x === v).length > 1) return '場勘日期重複了，每次請選不同天';
   return '';
 }
 function renderVisitDates() {
@@ -956,6 +1000,7 @@ function renderRules() {
       '線上申請為<b>預約詢問</b>，承辦人 2 個工作天內回覆。',
       '核准後 ' + C.DEPOSIT_DAYS + ' 天內付訂金（總額 ' + pct + '%），逾期釋放時段，<b>付訂金才算預約成功</b>。',
       '尾款於活動 14 天前付清；依實際使用量計算的費用於活動當天結算。',
+      '<b>急件</b>：活動在 ' + esc(C.MIN_DAYS_AHEAD) + ' 天內，或來不及依上述期限付款，請直接打電話給場館諮詢 ' + telLink() + '。',
       '不另收保證金，訂金兼作保證金。',
     ]],
     ['設備與場地使用', [
@@ -994,6 +1039,7 @@ $('submitBtn').onclick = () => {
   const missing = req.filter(([id]) => !$(id).value.trim());
   if (missing.length) { missing.forEach(([id]) => $(id).classList.add('err')); $(missing[0][0]).focus(); return toast('請填寫「' + missing[0][1] + '」', true); }
   if (!/^[0-9+\-()#\s]{8,20}$/.test($('fPhone').value.trim())) { $('fPhone').classList.add('err'); return toast('電話格式看起來不太對', true); }
+  if ($('fPhone').value.replace(/\D/g, '').length < 8) { $('fPhone').classList.add('err'); $('fPhone').focus(); return toast('電話至少需要 8 個數字', true); }
   const email = $('fEmail').value.trim();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $('fEmail').classList.add('err'); return toast('Email 格式看起來不太對', true); }
   const guests = Number($('fGuests').value);
@@ -1039,6 +1085,7 @@ $('submitBtn').onclick = () => {
     lastLineText = '您好，我想預約演藝廳 🎭\n' + lines.join('\n');
     $('doneWarn').innerHTML = '目前狀態為「<b>待審核</b>」，承辦人 2 個工作天內回覆<br>也可以按下方綠色按鈕，把預約單傳到 LINE ' + esc(C.LINE_ID) +
       (p.deposit ? '<br>核准後 ' + esc(C.DEPOSIT_DAYS) + ' 天內付訂金 ' + pct + '%，才算預約成功' : '') + '<br>確認信已寄到 ' + esc(email);
+    resetForm(); // 送出成功就清空，不管怎麼關視窗都不會重複送出
     openModal('doneModal');
   }).catch(e => {
     const msg = String(e.message || e).replace(/^Error:\s*/, '');
@@ -1053,13 +1100,13 @@ $('submitBtn').onclick = () => {
     }, () => toast(msg, true));
   }).finally(() => { btn.disabled = false; btn.textContent = '確認預約'; });
 };
-$('doneClose').addEventListener('click', () => {
+function resetForm() {
   ['fOrg', 'fTaxId', 'fInvTitle', 'fName', 'fPhone', 'fEmail', 'fInvEmail', 'fEvent', 'fGuests', 'fNote', 'fWebsite'].forEach(id => { $(id).value = ''; $(id).dataset.own = ''; });
   $('fConsent').checked = false; $('privacyBox').style.display = 'none';
   state.items = []; state.type = ''; state.accessible = false; state.addons = {}; state.visitDates = []; $('visitDates').innerHTML = '';
   $('fAccessible').classList.remove('on'); renderTypes(); renderAddonForms();
   showCalendar();
-});
+}
 $('doneLine').onclick = () => {
   const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
   // 手機：直接開官方帳號聊天室並帶入預約單；電腦：開加好友頁
